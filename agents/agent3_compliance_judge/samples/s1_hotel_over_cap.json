@@ -1,0 +1,18 @@
+{
+  "case": "常规超标 + 抬头缺失",
+  "task_id": "TASK-2024-001",
+  "receipt_id": "RCP-20230615-089",
+  "expense_date": "2023-06-15",
+  "submission_date": "2024-01-10",
+  "policy_version_key": "V2023",
+  "clause_ids": ["V2023-A3", "V2023-B1", "V2023-C1"],
+  "extracted_fields": {
+    "date": "2023-06-15",
+    "amount": 720.0,
+    "category": "hotel",
+    "nights": 1,
+    "header": ""
+  },
+  "expected_decision": "needs_supplement",
+  "expected_marks": ["hotel_nightly_cap", "travel_period", "header"]
+}

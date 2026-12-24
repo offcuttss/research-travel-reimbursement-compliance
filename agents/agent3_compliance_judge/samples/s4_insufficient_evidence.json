@@ -1,0 +1,18 @@
+{
+  "case": "制度空档期 / 无条款依据 -> 待人工核",
+  "task_id": "TASK-2024-004",
+  "receipt_id": "RCP-20210601-002",
+  "expense_date": "2021-06-01",
+  "submission_date": "2024-01-10",
+  "policy_version_key": null,
+  "clause_ids": [],
+  "extracted_fields": {
+    "date": "2021-06-01",
+    "amount": 300.0,
+    "category": "hotel",
+    "nights": 1,
+    "header": "Example University"
+  },
+  "expected_decision": "pending_manual_review",
+  "expected_marks": ["judgement_basis", "travel_period"]
+}

@@ -1,0 +1,18 @@
+{
+  "case": "跨版本边界：发生日 2023-12-31 必须按 V2023 判超标",
+  "task_id": "TASK-2024-002",
+  "receipt_id": "RCP-20231231-102",
+  "expense_date": "2023-12-31",
+  "submission_date": "2024-01-10",
+  "policy_version_key": "V2023",
+  "clause_ids": ["V2023-A3", "V2023-B1", "V2023-C1"],
+  "extracted_fields": {
+    "date": "2023-12-31",
+    "amount": 550.0,
+    "category": "hotel",
+    "nights": 1,
+    "header": "Example University"
+  },
+  "expected_decision": "needs_supplement",
+  "expected_marks": ["hotel_nightly_cap", "travel_period"]
+}
