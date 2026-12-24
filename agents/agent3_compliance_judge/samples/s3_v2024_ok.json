@@ -1,0 +1,18 @@
+{
+  "case": "V2024 出租车可报，出差期内，无超标",
+  "task_id": "TASK-2024-003",
+  "receipt_id": "RCP-20240610-017",
+  "expense_date": "2024-06-10",
+  "submission_date": "2024-06-15",
+  "policy_version_key": "V2024",
+  "clause_ids": ["V2024-A3", "V2024-B1", "V2024-C1"],
+  "travel_period": {"start": "2024-06-08", "end": "2024-06-12"},
+  "extracted_fields": {
+    "date": "2024-06-10",
+    "amount": 35.0,
+    "category": "taxi",
+    "header": "Example University"
+  },
+  "expected_decision": "pass_precheck_hint_only",
+  "expected_marks": []
+}
