@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>科研差旅报销与合规审核系统</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ============ 登录页 ============ -->
+  <div id="loginView" class="login-wrap">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="login-logo">报</div>
+        <div>
+          <h1>科研差旅报销与合规审核系统</h1>
+          <p>差旅票据预检 · 制度版本匹配 · 合规校验</p>
+        </div>
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <label class="field">
+          <span>账号</span>
+          <input id="username" type="text" placeholder="请输入账号" value="张同学" required />
+        </label>
+        <label class="field">
+          <span>密码</span>
+          <input id="password" type="password" placeholder="请输入密码" value="123456" required />
+        </label>
+        <label class="field">
+          <span>登录角色</span>
+          <select id="roleSelect">
+            <option value="applicant">申请人</option>
+            <option value="finance">财务审核</option>
+            <option value="admin">系统管理员</option>
+          </select>
+        </label>
+        <button class="btn btn-primary btn-block" type="submit">登录</button>
+      </form>
+
+      <div class="login-hint">
+        演示环境：账号密码任意，选择不同角色可体验对应的权限分级。
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 主应用 ============ -->
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <div class="side-logo">报</div>
+        <div class="side-title">差旅报销与合规审核</div>
+      </div>
+      <nav id="sideNav" class="side-nav"></nav>
+      <div class="side-foot">
+        <div id="sideUser" class="side-user"></div>
+        <button id="logoutBtn" class="btn btn-ghost btn-block" type="button">退出登录</button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div id="pageTitle" class="page-title"></div>
+        <div class="topbar-right">
+          <label class="switch-role">
+            <span>切换角色</span>
+            <select id="quickRole"></select>
+          </label>
+          <span id="roleBadge" class="role-badge"></span>
+        </div>
+      </header>
+      <main id="content" class="content"></main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

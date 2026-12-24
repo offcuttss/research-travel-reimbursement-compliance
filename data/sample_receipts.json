@@ -1,0 +1,18 @@
+{
+  "receipts": [
+    {
+      "receipt_id": "RCP-20230615-089",
+      "description": "Structured receipt description: date=2023-06-15, amount=720.00 CNY, category=hotel, nights=1, header=(blank)",
+      "expense_date": "2023-06-15",
+      "submission_date": "2024-01-10",
+      "note": "Submission under V2024 but expense under V2023; hotel exceeds V2023 cap; missing header."
+    },
+    {
+      "receipt_id": "RCP-20231231-102",
+      "description": "Structured receipt description: date=2023-12-31, amount=550.00 CNY, category=hotel, nights=1, header=Example University",
+      "expense_date": "2023-12-31",
+      "submission_date": "2024-01-10",
+      "note": "Boundary case: 550 CNY exceeds V2023 cap (500) but would pass V2024 cap (600). Must select V2023."
+    }
+  ]
+}

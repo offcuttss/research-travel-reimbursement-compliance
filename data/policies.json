@@ -1,0 +1,35 @@
+{
+  "case": "Research Travel Reimbursement & Compliance Review (English Edition)",
+  "selection_rule": "Select the policy version whose effective window covers the EXPENSE DATE, never the submission date.",
+  "versions": {
+    "V2023": {
+      "effective_from": "2022-01-01",
+      "effective_until": "2023-12-31",
+      "clauses": [
+        {"id": "V2023-A3", "topic": "hotel_nightly_cap", "rule": "Hotel <= 500 CNY / night"},
+        {"id": "V2023-B1", "topic": "reimbursable_categories", "rule": "rail, air, hotel"},
+        {"id": "V2023-C1", "topic": "header_required", "rule": "Invoice header must match the researcher's institution"}
+      ]
+    },
+    "V2024": {
+      "effective_from": "2024-01-01",
+      "effective_until": null,
+      "clauses": [
+        {"id": "V2024-A3", "topic": "hotel_nightly_cap", "rule": "Hotel <= 600 CNY / night"},
+        {"id": "V2024-B1", "topic": "reimbursable_categories", "rule": "rail, air, hotel, taxi"},
+        {"id": "V2024-C1", "topic": "header_required", "rule": "Invoice header must match the researcher's institution"}
+      ]
+    }
+  },
+  "version_comparison_notes": [
+    "Hotel nightly cap changed from 500 CNY (V2023) to 600 CNY (V2024).",
+    "Taxi became reimbursable in V2024.",
+    "The same 550 CNY hotel receipt on 2023-12-31 exceeds the cap, while on 2024-01-01 it does not."
+  ],
+  "boundary_test_cases": [
+    {"receipt_id": "BT-01", "expense_date": "2023-12-31", "submission_date": "2024-01-10", "expected_version": "V2023", "note": "Cross-version boundary: old version applies"},
+    {"receipt_id": "BT-02", "expense_date": "2024-01-01", "submission_date": "2024-01-10", "expected_version": "V2024", "note": "Cross-version boundary: new version applies"},
+    {"receipt_id": "BT-03", "expense_date": "2025-06-01", "submission_date": "2025-06-05", "expected_version": "V2024", "note": "Open-ended current version"},
+    {"receipt_id": "BT-04", "expense_date": "2021-06-01", "submission_date": "2024-01-10", "expected_version": null, "note": "Policy gap -> PENDING_FINANCE_VERSION"}
+  ]
+}

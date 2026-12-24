@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Runtime outputs (audit logs generated during local runs)
+*.log
+audit.json
+
+# Local memory / WorkBuddy project data (do not push to GitHub)
+.workbuddy/
