@@ -1,0 +1,55 @@
+{
+  "case_id": "CASE09-2024-0913-002",
+  "applicant": "王倩",
+  "travel_period": "2024-09-18 至 2024-09-20",
+  "rule_version": "2024版（按费用发生日选定）",
+  "all_pass": false,
+  "marks": [
+    {
+      "mark_id": "M-01",
+      "ticket_no": "FP-0919-101",
+      "item": "纪念品",
+      "verdict": "类别不可报",
+      "rule_ref": "2024版 §6.2 不予报销项目",
+      "detail": "礼品类支出不属于差旅报销范围",
+      "amount": 260,
+      "severity": "blocking"
+    },
+    {
+      "mark_id": "M-02",
+      "ticket_no": "FP-0919-101",
+      "item": "纪念品",
+      "verdict": "超标",
+      "rule_ref": "2024版 §6.2 不予报销项目",
+      "detail": "单笔 260 元，礼品类上限 0 元",
+      "amount": 260,
+      "limit": 0,
+      "excess": 260,
+      "severity": "blocking"
+    },
+    {
+      "mark_id": "M-03",
+      "ticket_no": "FP-0918-102",
+      "item": "住宿费",
+      "verdict": "超标",
+      "rule_ref": "2024版 §3.2 住宿费标准",
+      "detail": "两晚共 1560 元，标准 650 元/晚",
+      "amount": 1560,
+      "limit": 1300,
+      "excess": 260,
+      "severity": "blocking"
+    },
+    {
+      "mark_id": "M-04",
+      "ticket_no": "FP-0918-102",
+      "item": "住宿费",
+      "verdict": "缺字段",
+      "rule_ref": "2024版 §3.2 住宿费标准",
+      "detail": "入住单只有一晚的照片",
+      "amount": 1560,
+      "limit": 1300,
+      "excess": 260,
+      "severity": "blocking"
+    }
+  ]
+}

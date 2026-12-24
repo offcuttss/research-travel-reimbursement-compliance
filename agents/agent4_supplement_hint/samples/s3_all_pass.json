@@ -1,0 +1,30 @@
+{
+  "case_id": "CASE09-2024-0921-003",
+  "applicant": "陈涛",
+  "travel_period": "2024-09-21 至 2024-09-22",
+  "rule_version": "2024版（按费用发生日选定）",
+  "all_pass": true,
+  "marks": [
+    {
+      "mark_id": "M-01",
+      "ticket_no": "FP-0921-201",
+      "item": "高铁票",
+      "verdict": "合规",
+      "rule_ref": "2024版 §2.1 城市间交通",
+      "detail": "二等座，日期与出差时间一致",
+      "amount": 328,
+      "severity": "info"
+    },
+    {
+      "mark_id": "M-02",
+      "ticket_no": "FP-0922-202",
+      "item": "住宿费",
+      "verdict": "合规",
+      "rule_ref": "2024版 §3.2 住宿费标准",
+      "detail": "580 元/晚，在 650 元标准以内",
+      "amount": 580,
+      "limit": 650,
+      "severity": "info"
+    }
+  ]
+}

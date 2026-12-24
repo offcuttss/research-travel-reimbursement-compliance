@@ -1,0 +1,51 @@
+{
+  "case_id": "CASE09-2024-0913-001",
+  "applicant": "李明",
+  "travel_period": "2024-09-10 至 2024-09-13",
+  "rule_version": "2024版（按费用发生日选定）",
+  "all_pass": false,
+  "marks": [
+    {
+      "mark_id": "M-01",
+      "ticket_no": "FP-0912-001",
+      "item": "住宿费",
+      "verdict": "超标",
+      "rule_ref": "2024版 §3.2 住宿费标准",
+      "detail": "9 月 11 日住宿 780 元/晚，标准 650 元/晚",
+      "amount": 780,
+      "limit": 650,
+      "excess": 130,
+      "severity": "blocking"
+    },
+    {
+      "mark_id": "M-02",
+      "ticket_no": "FP-0913-002",
+      "item": "会议注册费",
+      "verdict": "缺字段",
+      "rule_ref": "2024版 §4.1 会议注册费凭证",
+      "detail": "发票照片缺抬头",
+      "amount": 1200,
+      "severity": "blocking"
+    },
+    {
+      "mark_id": "M-03",
+      "ticket_no": "FP-0913-002",
+      "item": "市内交通",
+      "verdict": "待人工核",
+      "rule_ref": "2024版 §5.3 市内交通",
+      "detail": "6 笔 18 元以下打车，需要人工确认是否合理",
+      "amount": 96,
+      "severity": "warning"
+    },
+    {
+      "mark_id": "M-04",
+      "ticket_no": "FP-0910-003",
+      "item": "高铁票",
+      "verdict": "合规",
+      "rule_ref": "2024版 §2.1 城市间交通",
+      "detail": "日期与出差时间一致，二等座在标准内",
+      "amount": 553,
+      "severity": "info"
+    }
+  ]
+}
