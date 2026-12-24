@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<!-- 补件提示智能体的聊天页：所有回答都来自本地 Python 的纯规则引擎，不接任何大模型 -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>补件提示智能体</title>
+<style>
+  /* ========== 设计变量：与案例演示页同一套深绿主色 ========== */
+  :root {
+    --brand: #14532d;        /* 主色 */
+    --brand-2: #1c7c4d;      /* 亮一点的主色 */
+    --brand-soft: #eaf3ec;   /* 主色浅底 */
+    --ink: #10231c;          /* 正文 */
+    --muted: #5f6f66;        /* 次要文字 */
+    --line: #e4e9e3;         /* 分割线 */
+    --bg: #f5f7f3;           /* 页面底色 */
+    --card: #ffffff;         /* 卡片底色 */
+    --amber: #b45309;        /* 提醒色 */
+    --amber-soft: #fff6e5;   /* 提醒底色 */
+    --red: #b3261e;          /* 阻断色 */
+  }
+  * { box-sizing: border-box; }                                       /* 统一盒模型 */
+  html, body { height: 100%; }                                        /* 撑满屏幕 */
+  body {                                                              /* 页面基础样式 */
+    margin: 0;                                                        /* 去默认外边距 */
+    background: var(--bg);                                            /* 底色 */
+    color: var(--ink);                                                /* 文字色 */
+    font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;  /* 中文字体优先 */
+    font-size: 15px;                                                  /* 基础字号 */
+    line-height: 1.65;                                                /* 行高 */
+    display: flex;                                                    /* 纵向布局 */
+    flex-direction: column;                                           /* 上中下三段 */
+  }
+
+  /* ========== 顶部 ========== */
+  header {                                                            /* 深绿标题条 */
+    background: linear-gradient(135deg, #0f3f27 0%, #17643c 100%);    /* 渐变 */
+    color: #fff;                                                      /* 白字 */
+    padding: 14px 20px;                                               /* 内边距 */
+    display: flex;                                                    /* 横排 */
+    align-items: center;                                              /* 垂直居中 */
+    gap: 12px;                                                        /* 间距 */
+    flex: none;                                                       /* 不参与伸缩 */
+  }
+  header h1 { font-size: 17px; margin: 0; letter-spacing: .01em; }     /* 标题 */
+  header .tag {                                                       /* 顶部小标签 */
+    margin-left: auto;                                                /* 推到最右 */
+    font-size: 11.5px;                                                /* 小字 */
+    padding: 3px 10px;                                                /* 内边距 */
+    border-radius: 999px;                                             /* 胶囊 */
+    border: 1px solid rgba(255, 255, 255, .35);                       /* 半透明白边 */
+    color: rgba(255, 255, 255, .9);                                   /* 稍淡白字 */
+  }
+
+  /* ========== 消息区 ========== */
+  #chat {                                                             /* 滚动消息区 */
+    flex: 1;                                                          /* 占满中间 */
+    overflow-y: auto;                                                 /* 内容多了滚动 */
+    padding: 18px 20px 8px;                                           /* 内边距 */
+  }
+  .row { display: flex; margin-bottom: 14px; }                        /* 一行消息 */
+  .row.user { justify-content: flex-end; }                            /* 用户消息靠右 */
+  .bubble {                                                         /* 气泡 */
+    max-width: min(760px, 88%);                                       /* 限宽 */
+    padding: 11px 14px;                                               /* 内边距 */
+    border-radius: 14px;                                              /* 圆角 */
+    font-size: 14px;                                                  /* 字号 */
+    white-space: pre-wrap;                                            /* 保留换行 */
+    word-break: break-word;                                           /* 长英文换行 */
+  }
+  .row.bot .bubble {                                                /* 机器人气泡 */
+    background: #fff;                                                 /* 白底 */
+    border: 1px solid var(--line);                                    /* 细边 */
+    border-bottom-left-radius: 4px;                                   /* 说话方向的圆角 */
+  }
+  .row.user .bubble {                                               /* 用户气泡 */
+    background: var(--brand);                                         /* 深绿底 */
+    color: #fff;                                                      /* 白字 */
+    border-bottom-right-radius: 4px;                                  /* 说话方向的圆角 */
+  }
+  .row.user .bubble pre {                                          /* 用户贴的 JSON */
+    margin: 0;                                                        /* 去外边距 */
+    font-size: 12px;                                                  /* 小字 */
+    white-space: pre-wrap;                                            /* 保留换行 */
+  }
+
+  /* ========== 清单卡片 ========== */
+  .draft {                                                          /* 机器人回复里的清单卡 */
+    margin-top: 10px;                                                 /* 与文字拉开 */
+    border: 1px solid var(--line);                                    /* 细边 */
+    border-radius: 12px;                                              /* 圆角 */
+    overflow: hidden;                                                 /* 圆角生效 */
+    background: #fdfefc;                                              /* 极浅底 */
+  }
+  .draft-head {                                                     /* 卡片头 */
+    padding: 8px 12px;                                                /* 内边距 */
+    background: #f4f8f4;                                              /* 浅绿底 */
+    border-bottom: 1px solid var(--line);                             /* 分割线 */
+    font-size: 12.5px;                                                /* 小字 */
+    color: var(--muted);                                              /* 次要色 */
+    display: flex;                                                    /* 横排 */
+    gap: 8px;                                                         /* 间距 */
+    align-items: center;                                              /* 垂直居中 */
+  }
+  .pill {                                                           /* 小圆点标签 */
+    font-size: 11.5px;                                                /* 小字 */
+    padding: 1px 8px;                                                 /* 内边距 */
+    border-radius: 999px;                                             /* 胶囊 */
+    border: 1px solid var(--line);                                    /* 细边 */
+    background: #fff;                                                 /* 白底 */
+  }
+  .pill.ok { background: var(--brand-soft); border-color: #d3e8d9; color: var(--brand); }  /* 通过 */
+  .pill.warn { background: var(--amber-soft); border-color: #f0dcb4; color: var(--amber); } /* 回退 */
+  .d-ticket { padding: 8px 12px 2px; font-size: 12.5px; color: var(--brand); font-weight: 600; }  /* 票据分组标题 */
+  .d-item {                                                         /* 一条清单项 */
+    padding: 8px 12px 10px;                                           /* 内边距 */
+    border-top: 1px dashed #eef1ec;                                   /* 虚线分割 */
+    border-left: 3px solid var(--red);                                /* 默认必须先改 */
+  }
+  .d-item.warning { border-left-color: var(--amber); }               /* 等确认用琥珀色 */
+  .d-top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }  /* 标题行 */
+  .d-id { font-size: 11.5px; color: var(--muted); background: #f2f5f1; border-radius: 6px; padding: 1px 6px; }  /* 编号 */
+  .d-head { font-size: 13.5px; font-weight: 600; }                    /* 标题 */
+  .d-why { font-size: 12.5px; color: var(--muted); margin-top: 2px; }  /* 原因 */
+  .d-ask { font-size: 13px; margin-top: 4px; display: flex; gap: 6px; }  /* 动作 */
+  .d-kind { flex: none; font-size: 11px; font-weight: 700; border-radius: 5px; padding: 0 5px; height: 18px; line-height: 18px; }  /* 动作角标 */
+  .d-kind.fix { background: #e8f2ff; color: #1b62b3; }                /* 改 */
+  .d-kind.attach { background: var(--brand-soft); color: var(--brand); }  /* 补 */
+  .d-kind.delete { background: #fdeceb; color: var(--red); }          /* 删 */
+  .d-kind.explain { background: #f2edff; color: #5b3fb5; }            /* 问 */
+  .d-rule { font-size: 11.5px; color: #8a978f; margin-top: 4px; }      /* 依据 */
+  .d-btn {                                                          /* 条目上的小按钮 */
+    margin-top: 6px;                                                  /* 上间距 */
+    font-size: 12px;                                                  /* 小字 */
+    color: var(--brand);                                              /* 主色 */
+    background: var(--brand-soft);                                    /* 浅绿底 */
+    border: 1px solid #d3e8d9;                                        /* 细边 */
+    border-radius: 999px;                                             /* 胶囊 */
+    padding: 2px 10px;                                                /* 内边距 */
+    cursor: pointer;                                                  /* 手型 */
+  }
+
+  /* ========== 建议追问 ========== */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }  /* 胶囊行 */
+  .chip {                                                           /* 快捷追问 */
+    font-size: 12.5px;                                                /* 小字 */
+    padding: 4px 11px;                                                /* 内边距 */
+    border-radius: 999px;                                             /* 胶囊 */
+    border: 1px solid var(--line);                                    /* 细边 */
+    background: #fff;                                                 /* 白底 */
+    color: var(--muted);                                              /* 次要色 */
+    cursor: pointer;                                                  /* 手型 */
+  }
+  .chip:hover { border-color: #cfe0d4; color: var(--brand); }          /* 悬停 */
+  .chip.sample { background: #fbfdfa; }                              /* 示例按钮 */
+
+  /* ========== 输入区 ========== */
+  footer {                                                          /* 底部输入区 */
+    flex: none;                                                       /* 不伸缩 */
+    border-top: 1px solid var(--line);                                /* 上分割线 */
+    background: #fff;                                                 /* 白底 */
+    padding: 12px 20px 14px;                                          /* 内边距 */
+  }
+  .composer {                                                       /* 输入行 */
+    display: flex;                                                    /* 横排 */
+    gap: 10px;                                                        /* 间距 */
+    align-items: flex-end;                                            /* 底部对齐 */
+    max-width: 1060px;                                                /* 限宽 */
+    margin: 0 auto;                                                   /* 居中 */
+  }
+  textarea {                                                        /* 输入框 */
+    flex: 1;                                                          /* 占满剩余 */
+    resize: none;                                                     /* 不许拖拽改大小 */
+    min-height: 44px;                                                 /* 最小高度 */
+    max-height: 140px;                                                /* 最大高度 */
+    padding: 11px 13px;                                               /* 内边距 */
+    border: 1px solid var(--line);                                    /* 细边 */
+    border-radius: 12px;                                              /* 圆角 */
+    font-size: 14px;                                                  /* 字号 */
+    font-family: inherit;                                             /* 继承字体 */
+    color: var(--ink);                                                /* 文字色 */
+    outline: none;                                                    /* 去掉默认焦点框 */
+  }
+  textarea:focus { border-color: #9fc9ae; box-shadow: 0 0 0 3px rgba(28, 124, 77, .1); }  /* 焦点态 */
+  #send {                                                           /* 发送按钮 */
+    flex: none;                                                       /* 不收缩 */
+    height: 44px;                                                     /* 高度 */
+    padding: 0 20px;                                                  /* 左右内边距 */
+    border: none;                                                     /* 无边框 */
+    border-radius: 12px;                                              /* 圆角 */
+    background: var(--brand);                                         /* 主色底 */
+    color: #fff;                                                      /* 白字 */
+    font-size: 14px;                                                  /* 字号 */
+    cursor: pointer;                                                  /* 手型 */
+  }
+  #send:disabled { opacity: .5; cursor: default; }                    /* 发送中禁用 */
+  .hint {                                                           /* 底部提示 */
+    max-width: 1060px;                                                /* 限宽 */
+    margin: 8px auto 0;                                               /* 居中 */
+    font-size: 11.5px;                                                /* 小字 */
+    color: #8a978f;                                                   /* 灰色 */
+  }
+  @media (max-width: 700px) {                                       /* 窄屏适配 */
+    .bubble { max-width: 94%; }                                      /* 气泡更宽 */
+    #chat { padding: 14px 12px 6px; }                                /* 缩小留白 */
+    footer { padding: 10px 12px 12px; }                              /* 缩小留白 */
+  }
+</style>
+</head>
+<body>
+  <!-- 顶部标题 -->
+  <header>
+    <h1>补件提示智能体</h1>
+    <span class="tag">纯规则 · 不接大模型 · 本地运行</span>
+  </header>
+
+  <!-- 消息滚动区 -->
+  <main id="chat"></main>
+
+  <!-- 底部输入区 -->
+  <footer>
+    <div class="chips" id="chips"></div>
+    <div class="composer" style="margin-top: 10px">
+      <textarea id="input" rows="1" placeholder="贴一段合规标记 JSON，或者直接问「第 2 条为什么」「怎么改」"></textarea>
+      <button id="send">发送</button>
+    </div>
+    <div class="hint">Enter 发送，Shift+Enter 换行。我只读上游标记、只出补件草稿，不替你判断能不能报。</div>
+  </footer>
+
+<script>
+  // ============ 基础状态 ============
+  const sid = "s-" + Math.random().toString(36).slice(2, 10);   // 会话编号，刷新页面就等于换新会话
+  const chatEl = document.getElementById("chat");                // 消息区
+  const inputEl = document.getElementById("input");              // 输入框
+  const sendEl = document.getElementById("send");                // 发送按钮
+  const chipsEl = document.getElementById("chips");              // 底部快捷入口
+  let busy = false;                                              // 防止连点导致并发
+  const KIND_LABEL = { fix: "改", attach: "补", delete: "删", explain: "问" };  // 动作角标文字
+
+  // ============ 小工具 ============
+  function esc(value) {                                          // 转义，防止内容破坏页面
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function scrollToBottom() {                                    // 滚到最新消息
+    chatEl.scrollTop = chatEl.scrollHeight;
+  }
+
+  function addRow(role, html) {                                  // 追加一条消息，role 是 bot 或 user
+    const row = document.createElement("div");                    // 外层
+    row.className = "row " + role;
+    const bubble = document.createElement("div");                 // 气泡
+    bubble.className = "bubble";
+    bubble.innerHTML = html;                                      // 内容已转义，可以放心插入
+    row.appendChild(bubble);
+    chatEl.appendChild(row);
+    scrollToBottom();
+    return bubble;
+  }
+
+  function addUser(text) {                                        // 用户消息：JSON 用等宽显示
+    const isJson = text.trim().startsWith("{");
+    const body = isJson ? "<pre>" + esc(text) + "</pre>" : esc(text);
+    addRow("user", body);
+  }
+
+  // ============ 清单卡片渲染 ============
+  function renderItem(item) {                                    // 一条清单项
+    const warn = item.severity === "warning" ? " warning" : "";    // 等确认的换颜色
+    const asks = (item.asks || []).map((ask) => `
+      <div class="d-ask">
+        <span class="d-kind ${esc(ask.kind)}">${esc(KIND_LABEL[ask.kind] || "·")}</span>
+        <span>${esc(ask.text)}</span>
+      </div>`).join("");                                           // 动作列表
+    const why = item.why ? `<div class="d-why">${esc(item.why)}</div>` : "";
+    const rule = item.rule_ref ? `<div class="d-rule">依据：${esc(item.rule_ref)}</div>` : "";
+    return `
+      <div class="d-item${warn}">
+        <div class="d-top">
+          <span class="d-id">${esc(item.item_id)}</span>
+          <span class="d-head">${esc(item.headline)}</span>
+        </div>
+        ${why}
+        ${asks}
+        ${rule}
+        <button class="d-btn" data-item="${esc(item.item_id)}">这一条为什么</button>
+      </div>`;
+  }
+
+  function renderDraft(draft) {                                  // 整张清单卡
+    if (!draft) return "";                                        // 没草稿就不画
+    const summary = draft.summary || {};                          // 汇总
+    const mode = draft.mode === "fallback" ? "warn" : "ok";        // 模式配色
+    const modeText = draft.mode === "fallback" ? "回退模板" : "正常生成";  // 模式文字
+    const check = draft.self_check || {};                          // 自检
+    const blocks = (draft.blocks || []).map((block) => {
+      const items = (block.items || []).map(renderItem).join(""); // 卡片里的条目
+      return `<div class="d-ticket">${esc(block.title)} · ${esc(block.items.length)} 处</div>${items}`;
+    }).join("");
+    return `
+      <div class="draft">
+        <div class="draft-head">
+          <span class="pill ${mode}">${esc(modeText)}</span>
+          <span class="pill">覆盖率 ${esc(check.coverage)}</span>
+          <span class="pill">${check.jargon_free ? "不含黑话" : "有黑话"}</span>
+          <span>${esc(summary.line || "")}</span>
+        </div>
+        ${blocks || `<div class="d-ticket">这一单没有需要补的材料</div>`}
+      </div>`;
+  }
+
+  // ============ 建议追问 ============
+  function renderSuggestions(list, container) {                   // 把建议画成可点的胶囊
+    const box = container || chipsEl;                              // 默认画在底部
+    box.innerHTML = "";                                            // 先清空
+    (list || []).forEach((text) => {                                // 逐个生成
+      const chip = document.createElement("button");                // 按钮
+      chip.className = "chip" + (text.startsWith("示例") ? " sample" : "");  // 示例单独配色
+      chip.textContent = text;
+      chip.addEventListener("click", () => {                        // 点了就发出去
+        if (text.startsWith("示例")) {                              // 示例按钮走 sample 动作
+          sendSample(text);
+        } else {
+          say(text);
+        }
+      });
+      box.appendChild(chip);
+    });
+  }
+
+  // ============ 与服务端通信 ============
+  async function post(body) {                                     // 统一请求封装
+    const response = await fetch("/api/chat", {                    // 调本地接口
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(Object.assign({ sid }, body)),
+    });
+    return response.json();                                       // 返回解析后的对象
+  }
+
+  async function say(text) {                                      // 发一句话
+    if (busy || !text.trim()) return;                              // 空内容或正在发就忽略
+    busy = true; sendEl.disabled = true;                            // 上锁
+    addUser(text);                                                 // 先显示用户消息
+    inputEl.value = ""; inputEl.style.height = "44px";              // 清空并复位高度
+    const typing = addRow("bot", "<span style='color:#8a978f'>正在整理…</span>");  // 占位气泡
+    try {
+      const data = await post({ action: "ask", text });             // 走普通对话
+      typing.innerHTML = esc(data.reply).replace(/\n/g, "<br>") + renderDraft(data.draft);
+      bindItemButtons(typing);                                      // 卡片上的按钮要能点
+      renderSuggestions(data.suggestions);                          // 更新建议
+    } catch (error) {
+      typing.innerHTML = "网络好像断了：" + esc(error.message);       // 出错也要说话
+    } finally {
+      busy = false; sendEl.disabled = false;                        // 解锁
+      scrollToBottom();
+    }
+  }
+
+  async function sendSample(label) {                               // 点示例
+    if (busy) return;                                              // 忙的时候不处理
+    busy = true; sendEl.disabled = true;
+    addUser(label);                                                // 显示点了哪个示例
+    const typing = addRow("bot", "<span style='color:#8a978f'>正在整理…</span>");
+    try {
+      const sample = (window.__samples || []).find((item) => item.label === label);  // 找到文件名
+      const data = await post({ action: "sample", file: sample ? sample.file : "" });
+      typing.innerHTML = esc(data.reply).replace(/\n/g, "<br>") + renderDraft(data.draft);
+      bindItemButtons(typing);
+      renderSuggestions(data.suggestions);
+    } catch (error) {
+      typing.innerHTML = "网络好像断了：" + esc(error.message);
+    } finally {
+      busy = false; sendEl.disabled = false;
+      scrollToBottom();
+    }
+  }
+
+  function bindItemButtons(container) {                            // 给"这一条为什么"挂事件
+    container.querySelectorAll(".d-btn").forEach((button) => {      // 遍历所有条目按钮
+      button.addEventListener("click", async () => {               // 点击时
+        if (busy) return;                                           // 忙就忽略
+        const itemId = button.dataset.item;                         // 取条目编号
+        busy = true; sendEl.disabled = true;
+        addUser("第 " + itemId + " 条为什么");                        // 让用户看到自己点了什么
+        const typing = addRow("bot", "<span style='color:#8a978f'>正在看这一条…</span>");
+        try {
+          const data = await post({ action: "explain_item", item_id: itemId });  // 走解释动作
+          typing.innerHTML = esc(data.reply).replace(/\n/g, "<br>");
+          renderSuggestions(data.suggestions);
+        } catch (error) {
+          typing.innerHTML = "网络好像断了：" + esc(error.message);
+        } finally {
+          busy = false; sendEl.disabled = false;
+          scrollToBottom();
+        }
+      });
+    });
+  }
+
+  // ============ 输入与启动 ============
+  sendEl.addEventListener("click", () => say(inputEl.value));       // 点发送
+  inputEl.addEventListener("keydown", (event) => {                   // 回车发送
+    if (event.key === "Enter" && !event.shiftKey) {                   // 不带 Shift 的 Enter
+      event.preventDefault();                                        // 不让它换行
+      say(inputEl.value);                                            // 发出去
+    }
+  });
+  inputEl.addEventListener("input", () => {                          // 输入时自动长高
+    inputEl.style.height = "auto";                                   // 先复位
+    inputEl.style.height = Math.min(inputEl.scrollHeight, 140) + "px";  // 再按内容撑高，最多 140
+  });
+
+  (async function boot() {                                           // 页面打开时做两件事
+    try {
+      const samples = await (await fetch("/api/samples")).json();     // 取示例清单
+      window.__samples = samples.samples || [];                       // 存起来给按钮用
+      const labels = window.__samples.map((item) => item.label);        // 只要文字
+      renderSuggestions(labels.concat(["第 1 条为什么", "怎么改"]));     // 先摆示例
+    } catch (error) {
+      renderSuggestions([]);                                         // 取不到就空着
+    }
+    try {
+      const hello = await post({ action: "hello" });                  // 拿开场白
+      addRow("bot", esc(hello.reply).replace(/\n/g, "<br>"));         // 显示开场白
+    } catch (error) {
+      addRow("bot", "服务没连上，先确认 python chat_server.py 还在跑。");  // 提示怎么排查
+    }
+  })();
+</script>
+</body>
+</html>

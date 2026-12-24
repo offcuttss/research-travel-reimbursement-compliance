@@ -1,0 +1,44 @@
+{
+  "case_id": "CASE09-2023-0926-004",
+  "applicant": "张颖",
+  "travel_period": "2023-09-25 至 2023-09-26",
+  "rule_version": "2023版（按费用发生日 2023-09-25 选定）",
+  "all_pass": false,
+  "marks": [
+    {
+      "mark_id": "M-01",
+      "ticket_no": "FP-0925-301",
+      "item": "差旅杂费（字段不全）",
+      "verdict": "缺字段",
+      "rule_ref": "2023版 §4.4 杂费凭证",
+      "detail": "票据影像描述里该字段缺失，主体需补工单",
+      "note": "票据影像描述里该字段缺失，主体需补工单",
+      "amount": 240,
+      "severity": "blocking"
+    },
+    {
+      "mark_id": "M-02",
+      "ticket_no": "FP-0925-301",
+      "item": "住宿费",
+      "verdict": "超标",
+      "rule_ref": "2023版 §3.2 住宿费标准",
+      "detail": "实际 820 元/晚，标准 650 元/晚",
+      "note": "该字段超出阈值，按条款 3.2 需核减",
+      "amount": 820,
+      "limit": 650,
+      "excess": 170,
+      "severity": "blocking"
+    },
+    {
+      "mark_id": "M-03",
+      "ticket_no": "FP-0926-302",
+      "item": "市内交通",
+      "verdict": "日期不符",
+      "rule_ref": "2023版 §5.3 市内交通",
+      "detail": "打车发票日期为 9 月 27 日，超出出差区间",
+      "note": "稽核发现日期不在出差区间，判定为不合规",
+      "amount": 48,
+      "severity": "blocking"
+    }
+  ]
+}

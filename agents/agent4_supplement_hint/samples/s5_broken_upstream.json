@@ -1,0 +1,29 @@
+{
+  "case_id": "CASE09-2024-0928-005",
+  "applicant": "赵磊",
+  "travel_period": "2024-09-28 至 2024-09-29",
+  "rule_version": "",
+  "all_pass": false,
+  "marks": [
+    {
+      "mark_id": "M-01",
+      "ticket_no": "FP-0928-401",
+      "item": "住宿费",
+      "verdict": "",
+      "rule_ref": "2024版 §3.2 住宿费标准",
+      "detail": "疑似超标，但上游没写结论",
+      "amount": 900,
+      "severity": "blocking"
+    },
+    {
+      "mark_id": "M-02",
+      "ticket_no": "FP-0929-402",
+      "item": "会议注册费",
+      "verdict": "疑似超标",
+      "rule_ref": "2024版 §4.1 会议注册费凭证",
+      "detail": "上游给了一个工具不认识的结论",
+      "amount": 1500,
+      "severity": ""
+    }
+  ]
+}
