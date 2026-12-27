@@ -1,7 +1,4 @@
-/* 科研差旅报销与合规审核系统 — 功能原型
- * 组长负责：登录 + 权限分级（RBAC）+ 页面框架
- * 组员负责：4 个独立 Agent 功能（页面位置已预留，见各功能页）
- */
+/* 科研差旅报销与合规审核系统 — 功能原型 */
 
 /* ---------- 角色与权限分级 ---------- */
 const ROLES = {
@@ -16,16 +13,12 @@ const PAGES = [
   { id: "apply", group: "申请通道", title: "提交报销申请", icon: "✎", roles: ["applicant"] },
   { id: "dashboard", group: "审核工作台", title: "审核工作台", icon: "▦", roles: ["finance", "admin"] },
   { id: "agent1", group: "业务功能", title: "票据字段提取", num: 1, roles: ["finance", "admin"],
-    owner: "组员 1", branch: "agent-m1-field-extractor",
     io: ["票据结构化描述", "字段 + 缺项标记"] },
   { id: "agent2", group: "业务功能", title: "制度版本匹配", num: 2, roles: ["finance", "admin"],
-    owner: "组员 2", branch: "agent-m2-policy-matcher",
     io: ["费用发生日 + 制度库", "制度版本 + 条款编号"] },
   { id: "agent3", group: "业务功能", title: "合规判定", num: 3, roles: ["finance", "admin"],
-    owner: "组员 3", branch: "agent-m3-compliance-judge",
     io: ["字段 + 适用条款", "合规标记"] },
   { id: "agent4", group: "业务功能", title: "补件提示", num: 4, roles: ["applicant", "finance", "admin"],
-    owner: "组员 4", branch: "agent-m4-supplement-hint",
     io: ["合规标记", "补件清单"] },
   { id: "access", group: "系统管理", title: "权限管理", icon: "⚙", roles: ["admin"] },
 ];
@@ -100,7 +93,7 @@ function renderApp() {
       html += `<div class="nav-group">${p.group}</div>`;
     }
     const badge = p.num ? `<span class="nav-num">${p.num}</span>` : `<span class="nav-num">${p.icon}</span>`;
-    const dot = p.num ? `<span class="nav-dot" title="待组员接入"></span>` : "";
+    const dot = p.num ? `<span class="nav-dot" title="功能待接入"></span>` : "";
     return html + `<button class="nav-item ${p.id === state.page ? "active" : ""}" data-page="${p.id}">
       ${badge}<span>${p.title}</span>${dot}</button>`;
   }).join("");
@@ -185,10 +178,7 @@ function renderAgentPage(p) {
           <h2>${p.title}</h2>
           <p class="card-sub">Agent ${p.num} · 独立功能页面</p>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <span class="owner-tag">${p.owner}</span>
-          <span class="slot-tag">待组员接入</span>
-        </div>
+        <span class="slot-tag">功能待接入</span>
       </div>
       <div class="io-bar">
         <span>输入：</span><code>${p.io[0]}</code>
@@ -198,18 +188,15 @@ function renderAgentPage(p) {
       <div class="module-grid">
         <div class="module-box">
           <h3><span class="mini">输入</span> 功能输入区</h3>
-          <div class="panel-placeholder">由 ${p.owner} 实现输入表单与数据接入</div>
+          <div class="panel-placeholder">输入表单与数据接入</div>
         </div>
         <div class="module-box">
           <h3><span class="mini">输出</span> 功能结果区</h3>
-          <div class="panel-placeholder">由 ${p.owner} 实现结果展示</div>
+          <div class="panel-placeholder">处理结果展示</div>
         </div>
       </div>
       <div class="agent-actions">
         <button class="btn btn-primary" data-run="${p.id}" type="button">运行 ${p.title}</button>
-      </div>
-      <div class="agent-foot">
-        功能负责人：<b>${p.owner}</b>
       </div>
     </div>`;
 }
@@ -228,7 +215,7 @@ function renderAccess() {
   return `
     <div class="card">
       <h2>角色权限矩阵</h2>
-      <p class="card-sub">登录 + 权限分级由组长实现；不同角色仅可见并行使对应功能。</p>
+      <p class="card-sub">不同角色仅可见并行使对应功能。</p>
       <table class="matrix">
         <thead><tr><th>功能</th>${head}</tr></thead>
         <tbody>${rows}</tbody>
@@ -251,7 +238,7 @@ function bindContent() {
   $("content").querySelectorAll("[data-run]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const p = PAGES.find((x) => x.id === btn.dataset.run);
-      toast(`「${p.title}」由${p.owner}实现，功能尚未接入`);
+      toast(`「${p.title}」功能尚未接入`);
     });
   });
 
