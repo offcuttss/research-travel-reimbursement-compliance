@@ -179,24 +179,24 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlparse(self.path).path
         if path == "/api/meta":
-            self._send(200, {
+            self._send(200, {"ok": True, "result": {
                 "policy_versions": POLICY_VERSIONS,
                 "boundary_test_cases": POLICY_LIB.get("boundary_test_cases", []),
                 "supplement_samples": sorted(p.name for p in (AGENTS[4] / "samples").glob("*.json")),
-            })
+            }})
             return
         if path == "/api/samples":
             def load_dir(d):
                 return {p.name: json.loads(p.read_text(encoding="utf-8"))
                         for p in sorted(d.glob("*.json"))}
-            self._send(200, {
+            self._send(200, {"ok": True, "result": {
                 "receipts": json.loads((DATA / "sample_receipts.json").read_text(encoding="utf-8"))["receipts"],
                 "agent3": load_dir(AGENTS[3] / "samples"),
                 "agent4": load_dir(AGENTS[4] / "samples"),
-            })
+            }})
             return
         if path.startswith("/api/"):
-            self._send(404, {"error": "unknown api"})
+            self._send(404, {"ok": False, "error": "unknown api"})
             return
         # 静态文件
         rel = "index.html" if path in ("/", "") else path.lstrip("/")

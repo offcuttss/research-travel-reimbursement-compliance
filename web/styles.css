@@ -81,7 +81,9 @@ button, input, select { font-family: inherit; }
 .btn-ghost { background: transparent; color: #cbd8e4; border-color: #2c4b63; }
 .btn-ghost:hover { background: var(--side-hover); color: #fff; }
 .btn-block { width: 100%; }
+.btn-sm { padding: 5px 12px; font-size: 12px; border-radius: 6px; }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
+.audit-panel { margin-top: 18px; scroll-margin-top: 20px; }
 
 /* ---------- 应用布局 ---------- */
 .app { display: flex; min-height: 100vh; }
@@ -242,8 +244,25 @@ tr:last-child td { border-bottom: 0; }
 /* ---------- 权限矩阵 ---------- */
 .matrix th, .matrix td { text-align: center; }
 .matrix th:first-child, .matrix td:first-child { text-align: left; }
+.perm-cell { width: 40px; height: 30px; border: 1px solid var(--border); border-radius: 6px; background: #fff; font-size: 14px; cursor: pointer; transition: .12s; }
+.perm-cell:hover:not(:disabled) { border-color: var(--teal); background: #f2faf7; }
+.perm-cell.yes { color: var(--green); font-weight: 800; }
+.perm-cell.no { color: #cbd5e1; }
+.perm-cell.locked { cursor: not-allowed; opacity: .6; }
+.muted-cell { color: #94a3b8; font-size: 12px; }
 .yes { color: var(--green); font-weight: 800; }
 .no { color: #cbd5e1; }
+
+/* ---------- 审核处置与留痕 ---------- */
+.decide-box, .review-log { margin-top: 18px; border-top: 1px solid var(--border); padding-top: 14px; }
+.decide-box h3, .review-log h3 { font-size: 14px; margin: 0 0 6px; }
+.decide-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 0; border-bottom: 1px dashed var(--border); }
+.decide-desc { font-size: 12.5px; color: #475569; }
+.review-item { font-size: 12.5px; color: #475569; padding: 7px 0; border-bottom: 1px dashed var(--border); }
+.audit-box .step-card { margin-top: 12px; }
+.empty-hint { background: var(--bg); border: 1px dashed var(--border); border-radius: 8px; padding: 18px; font-size: 13px; color: var(--muted); }
+.supplement-card h3 { font-size: 14px; margin: 14px 0 6px; }
+.supplement-form { margin-top: 16px; border-top: 1px solid var(--border); padding-top: 14px; }
 .toast {
   position: fixed; bottom: 24px; right: 24px; z-index: 50;
   background: var(--side); color: #fff; padding: 12px 18px; border-radius: 9px;

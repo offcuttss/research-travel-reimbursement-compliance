@@ -1,6 +1,5 @@
-# 科研差旅报销与合规审核（英文版）
+# 科研差旅报销与合规审核
 
-> **Research Travel Reimbursement & Compliance Review (English Edition)**
 > 综合智能体系统 · 期末大项目 · 顺序式（Sequential）多智能体案例
 >
 > 多人协作规范见 [CONTRIBUTING.md](CONTRIBUTING.md)；分支提交合并教程见 [docs/GIT_BRANCH_MERGE_TUTORIAL.md](docs/GIT_BRANCH_MERGE_TUTORIAL.md)。
@@ -36,7 +35,7 @@
 | 2 | 委托契约校验器 Delegation Contract Validator | 委托单 → 校验结果（检查六项契约与权限边界） | `skills/contract_validator.py` |
 | 3 | 审计日志 Audit Logger | 执行轨迹 → 审计记录（按 agent 记录，支持事后倒查） | `skills/audit_logger.py` |
 
-另含共享契约 `skills/common.py`、端到端演示 `skills/examples/demo_run.py`、12 项单元测试 `tests/test_base_skills.py`，以及系统网页原型 `web/index.html`（登录 + 权限分级 + 4 个 Agent 独立功能页预留）。
+另含共享契约 `skills/common.py`、端到端演示 `skills/examples/demo_run.py`、12 项单元测试 `tests/test_base_skills.py`，以及系统网页原型 `web/`（登录 + 权限分级 + 4 个 Agent 独立功能页 + 本地后端真实接入，详见第 5 节）。
 
 ### 四位组员负责（组长不动，预留位见 `agents/` 与网页功能页）
 | # | Agent | 负责人 | 专属工具包 | 预留目录 / 分支 |
@@ -64,10 +63,11 @@
 │   ├── __init__.py
 │   └── examples/demo_run.py           # 端到端演示（stub agent）
 ├── tests/test_base_skills.py          # 【组长】12 项单元测试
-├── web/                               # 【组长】系统功能原型（登录 + 权限分级 + Agent 功能页）
-│   ├── index.html
-│   ├── styles.css
-│   └── app.js
+├── web/                               # 【组长】系统功能原型（登录 + 权限分级 + 业务闭环 + 真实后端）
+│   ├── index.html                      # 登录页与主框架
+│   ├── styles.css                      # 页面样式
+│   ├── app.js                          # 前端逻辑：角色权限、申请/审核/补件闭环
+│   └── server.py                       # 本地后端：真实加载 skills/ 与 4 个 agents/ 代码
 ├── data/                              # 制度库与样例票据（交付物支撑）
 │   ├── policies.json                  # 两版制度对照 + 跨版本边界测试用例
 │   └── sample_receipts.json
@@ -136,14 +136,28 @@ main                     ← 受保护：可交付 / 验收快照（只接收来
 # 运行底座端到端演示（含 stub agent，无需组员代码）
 python skills/examples/demo_run.py
 
-# 运行 12 项单元测试
+# 运行全套单元测试（底座 + 4 个 Agent）
 python -m unittest discover -s tests -v
 
-# 打开网页
-直接用浏览器打开 web/index.html
+# 启动网页后端（真实加载 skills/ 与 agents/ 代码，端口 8765）
+python web/server.py 8765
+# 浏览器访问 http://127.0.0.1:8765
 ```
 
 演示与测试已验证通过：制度版本按费用发生日选中 `V2023`（而非提交日对应的 `V2024`），六项契约全部通过校验，审计日志可按 agent / 规则 / 版本倒查。
+
+### 网页功能与业务闭环
+
+网页不是静态数据展示：`web/server.py` 用 `importlib` 真实加载底座 `skills/` 与四位组员的 `agents/` 代码，前端所有合规计算都经 `/api/pipeline`、`/api/agent1`~`/api/agent4` 调用真实逻辑得出。
+
+- **角色权限分级**：申请人、财务审核、系统管理员；申请人只见「我的申请 / 提交报销申请 / 补件提示与提交」，看不到审核工作台与业务 Agent；管理员除财务能力外可在「权限管理」矩阵点击开关各角色权限，改动实时生效并存本机。
+- **端到端预检 + 4 个 Agent 功能页**：票据字段提取、制度版本匹配、合规判定、补件提示各自独立可交互，均按真实代码计算，可切换样例。
+- **完整审核闭环**（仅合规核定，不触发付款）：
+  1. 申请人在「提交报销申请」填表，生成「待审核」单据进入财务工作台；
+  2. 财务在「审核工作台」点「审核」，后端跑真实预检给出制度版本、合规标记与补件清单作为依据，财务作两种处置：**退回补件** 或 **完成核定**（审核本身即人工步骤，不设虚构的「转人工」环节）；
+  3. 退回补件会把真实补件清单写入单据，申请人「我的申请」出现「去补件」，在「补件提示与提交」按清单补齐发票抬头 / 报销金额并说明后提交，票据描述随之更新、状态回到「待审核」；
+  4. 财务按补齐后的票据再次审核，推荐转为「完成核定」，核定后单据为「已核定」终态。
+  5. 全过程留痕：审核记录、补件记录、审计记录（可按 agent / 规则 / 版本倒查）。
 
 ---
 
@@ -155,7 +169,8 @@ python -m unittest discover -s tests -v
 - [ ] 跨版本边界日期的测试用例（`data/policies.json` 的 `boundary_test_cases` + `tests/`）
 - [ ] 3 个底座 Skill + 12 项测试全绿
 - [ ] 4 个 Agent 由 4 位组员各自实现并合入 `dev`
-- [ ] 网页登录 + 权限分级可用，4 个 Agent 独立功能页预留清晰整洁
+- [ ] 网页登录 + 权限分级可用，4 个 Agent 独立功能页已真实接入后端代码
+- [ ] 业务闭环可走通：提交申请 → 财务审核处置（退回补件 / 完成核定）→ 申请人补件 → 再次审核核定，全过程留痕
 
 ---
 
