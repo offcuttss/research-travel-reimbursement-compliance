@@ -196,6 +196,49 @@ tr:last-child td { border-bottom: 0; }
 }
 .agent-actions { display: flex; gap: 10px; margin-top: 16px; align-items: center; }
 
+/* ---------- 真实运行结果区 ---------- */
+.result-area { margin-top: 18px; }
+.loading { color: var(--muted); font-size: 13px; padding: 18px; background: var(--bg); border-radius: 8px; }
+.result-banner {
+  background: var(--teal-soft, #e6f4f0); border: 1px solid #bfe0d8; color: #145a4b;
+  border-radius: 8px; padding: 10px 14px; font-size: 13px; margin-bottom: 14px;
+}
+.ver-hint { font-size: 12px; color: var(--muted); background: var(--bg); border-radius: 8px; padding: 9px 13px; margin-top: 12px; }
+.step-card { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; background: #fff; }
+.step-head { display: flex; align-items: center; gap: 10px; font-size: 13px; margin-bottom: 10px; flex-wrap: wrap; }
+.step-num { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--blue-soft); color: var(--blue); font-weight: 800; font-size: 12px; }
+.step-ms { margin-left: auto; font-size: 11px; color: var(--muted); }
+.rule-line { font-size: 12px; color: var(--muted); margin-top: 10px; }
+.decision { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+.dec-green { background: var(--green-soft); color: var(--green); }
+.dec-amber { background: var(--amber-soft); color: var(--amber); }
+.dec-blue { background: var(--blue-soft); color: var(--blue); }
+.mini-table { font-size: 12px; }
+.mini-table th, .mini-table td { padding: 7px 10px; }
+.hint-list { margin: 6px 0 0; padding-left: 20px; font-size: 13px; line-height: 1.7; }
+.hint-list li { margin-bottom: 6px; }
+.json-view { background: #f6f8fa; border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-size: 11.5px; overflow: auto; max-height: 320px; font-family: ui-monospace, Consolas, monospace; }
+.sub-card { margin-top: 16px; }
+.sub-card h3 { font-size: 14px; margin: 0 0 12px; }
+.audit-box { margin-top: 14px; font-size: 12px; color: var(--muted); }
+.audit-box summary { cursor: pointer; padding: 8px 0; font-weight: 600; }
+.draft-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.draft-ver { color: var(--teal); font-weight: 600; }
+.draft-summary { background: var(--blue-soft); color: var(--blue); border-radius: 8px; padding: 10px 14px; font-size: 13px; margin: 12px 0; }
+.draft-fallback { background: var(--red-soft); color: var(--red); border-radius: 8px; padding: 9px 13px; font-size: 12px; margin: 10px 0; }
+.draft-block { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; }
+.draft-block-title { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 10px; }
+.draft-item { padding: 8px 0; border-top: 1px dashed var(--border); }
+.draft-item:first-of-type { border-top: 0; }
+.draft-item-name { font-size: 13.5px; font-weight: 700; }
+.draft-item-why { font-size: 12.5px; color: #475569; margin-top: 3px; }
+.draft-item-note { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.draft-asks { margin: 6px 0 0; padding-left: 20px; font-size: 12.5px; line-height: 1.65; }
+.draft-rule { font-size: 11px; color: var(--muted); margin-top: 5px; }
+.draft-closing { background: var(--green-soft); color: #1b6b46; border-radius: 8px; padding: 10px 14px; font-size: 12.5px; margin-top: 6px; }
+.draft-check { font-size: 11px; color: var(--muted); margin-top: 10px; }
+.toast-err { background: #b6453a; }
+
 /* ---------- 权限矩阵 ---------- */
 .matrix th, .matrix td { text-align: center; }
 .matrix th:first-child, .matrix td:first-child { text-align: left; }
