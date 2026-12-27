@@ -106,8 +106,8 @@ python agents/agent2_policy_matcher/run_agent_cli.py --comparison
 python agents/agent2_policy_matcher/run_agent_cli.py --boundary-cases
 ```
 
-## Branch
-`agent-m2-policy-matcher` → open a PR into `dev`.
+## Branch & Delivery
+`agent-m2-policy-matcher` → PR into `dev`（组员 2 `Serena-studio` 交付分支；Agent 2 实现已通过 PR #4 合入 `dev`/`main`，本提交以 GitHub 关联账号补齐分支与贡献者归属）。
 
 ## Anti-patterns（别踩）
 - 按提交日选制度版本，或用提交日填补费用发生日缺失
